@@ -1,0 +1,462 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #f8f0ff 0%, #fff5f8 100%);
+  min-height: 100vh;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar con diseño rosa pastel suave */
+.sidebar {
+  width: 280px;
+  background: linear-gradient(180deg, #f8bbd9 0%, #fce4ec 50%, #fdf2f8 100%);
+  color: #6b46c1;
+  padding: 0;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 4px 0 20px rgba(248, 187, 217, 0.2);
+}
+
+/* Logo/Header del sidebar */
+.sidebar-header {
+  padding: 20px 15px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 20px;
+}
+
+.logo-container {
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sidebar-logo {
+  width: 90px;
+  height: auto;
+  max-height: 65px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px;
+}
+
+.sidebar-logo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
+}
+
+.sidebar-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #6b46c1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 1.2px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 25px;
+  color: #6b46c1;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+  font-weight: 500;
+  margin: 2px 0;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-left-color: #7dd3fc;
+  transform: translateX(5px);
+  color: #5b21b6;
+}
+
+.nav-item.active {
+  background: rgba(125, 211, 252, 0.2);
+  border-left-color: #7dd3fc;
+  box-shadow: inset 0 0 20px rgba(125, 211, 252, 0.2);
+  color: #5b21b6;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 280px;
+  padding: 30px;
+  background: linear-gradient(135deg, #f8f0ff 0%, #fff5f8 100%);
+  min-height: 100vh;
+}
+
+/* Header de página con estilo turquesa pastel */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 25px 30px;
+  background: linear-gradient(135deg, #7dd3fc 0%, #a5f3fc 100%);
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(125, 211, 252, 0.2);
+  color: white;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Contenedores de formulario con diseño moderno */
+.form-container {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(248, 187, 217, 0.08);
+  margin-bottom: 25px;
+  border: 1px solid rgba(248, 187, 217, 0.15);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #be185d;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 15px;
+  border: 2px solid #fce7f3;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #7dd3fc;
+  box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.15);
+  background: white;
+}
+
+/* Botones con estilo turquesa */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #7dd3fc 0%, #a5f3fc 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(125, 211, 252, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(125, 211, 252, 0.4);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #86efac 0%, #6ee7b7 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(134, 239, 172, 0.3);
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(134, 239, 172, 0.4);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #fca5a5 0%, #f87171 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(252, 165, 165, 0.3);
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(252, 165, 165, 0.4);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #a8a8a8 0%, #8e8e8e 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(168, 168, 168, 0.4);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(168, 168, 168, 0.6);
+}
+
+/* Tablas con diseño moderno */
+.table-container {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(248, 187, 217, 0.08);
+  border: 1px solid rgba(248, 187, 217, 0.15);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  background: linear-gradient(135deg, #be185d 0%, #db2777 100%);
+  padding: 18px 20px;
+  text-align: left;
+  font-weight: 700;
+  color: white;
+  border: none;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table td {
+  padding: 15px 20px;
+  border-bottom: 1px solid #fce7f3;
+  color: #333;
+}
+
+.table tbody tr:hover {
+  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+}
+
+.table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 15px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.action-btn.btn-primary {
+  background: linear-gradient(135deg, #7dd3fc 0%, #a5f3fc 100%);
+  color: white;
+}
+
+.action-btn.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(125, 211, 252, 0.3);
+}
+
+.action-btn.btn-danger {
+  background: linear-gradient(135deg, #fca5a5 0%, #f87171 100%);
+  color: white;
+}
+
+.action-btn.btn-danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(252, 165, 165, 0.3);
+}
+
+/* Barra de búsqueda con estilo */
+.search-container {
+  background: linear-gradient(135deg, #fce7f3 0%, #fdf2f8 100%);
+  border-radius: 15px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  border: 2px solid rgba(248, 187, 217, 0.2);
+}
+
+.search-container input {
+  background: white;
+  border: 2px solid #fce7f3;
+  border-radius: 25px;
+  padding: 12px 20px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.search-container input:focus {
+  border-color: #7dd3fc;
+  box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.15);
+}
+
+/* Cards de estadísticas */
+.stats-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(248, 187, 217, 0.08);
+  border: 1px solid rgba(248, 187, 217, 0.15);
+  transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(248, 187, 217, 0.12);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 250px;
+  }
+  
+  .main-content {
+    margin-left: 250px;
+    padding: 20px;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .page-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  
+  .page-title {
+    font-size: 24px;
+  }
+}
+
+/* Estilos adicionales para mejorar la apariencia */
+.table th:hover {
+  background: linear-gradient(135deg, #d81b60 0%, #e91e63 100%);
+  cursor: pointer;
+}
+
+.form-container h2 {
+  color: #be185d;
+  font-weight: 700;
+}
+
+.form-container h3 {
+  color: #be185d;
+  font-weight: 600;
+}
+
+/* Animaciones suaves */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-container {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.stats-card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Mejoras en los inputs */
+.form-group input::placeholder,
+.form-group select::placeholder,
+.form-group textarea::placeholder {
+  color: #f8bbd9;
+}
+
+/* Estilo para elementos deshabilitados */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Mejoras en la paginación si se implementa */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.pagination button {
+  padding: 8px 12px;
+  border: 2px solid #fce7f3;
+  background: white;
+  color: #be185d;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pagination button:hover {
+  background: #fce7f3;
+  color: white;
+}
+
+.pagination button.active {
+  background: linear-gradient(135deg, #be185d 0%, #db2777 100%);
+  color: white;
+  border-color: #be185d;
+}
